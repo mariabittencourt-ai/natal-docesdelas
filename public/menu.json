@@ -1,0 +1,88 @@
+{
+  "settings": {
+    "deadline": "2026-12-20",
+    "whatsapp": "5586988143564",
+    "dates": [
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "slots": [
+      "14h às 16h",
+      "16h às 18h",
+      "18h às 20h",
+      "20h às 22h"
+    ]
+  },
+  "products": [
+    {
+      "id": "ferrero-rocher",
+      "name": "Travessa Ferrero Rocher",
+      "description": "Creme de chocolate com avelã, castanhas crocantes e Ferrero Rocher por cima. Dá vontade de comer com colher! 🍫",
+      "image": "/seed/ferrero-rocher.webp",
+      "soldOut": false,
+      "sizes": [
+        {
+          "id": "pequena",
+          "name": "Pequena",
+          "serves": "1 litro",
+          "price": 90,
+          "soldOut": false
+        },
+        {
+          "id": "grande",
+          "name": "Grande",
+          "serves": "2 litros",
+          "price": 175,
+          "soldOut": false
+        }
+      ]
+    },
+    {
+      "id": "bombom-de-uva",
+      "name": "Bombom de Uva",
+      "description": "Camadas de creme com uvas verdes fresquinhas, cobertas com chocolate e granulado. Sabor de bombom em forma de sobremesa! 🍇",
+      "image": "/seed/bombom-de-uva.png",
+      "soldOut": false,
+      "sizes": [
+        {
+          "id": "pequena",
+          "name": "Pequena",
+          "serves": "1 litro",
+          "price": 80,
+          "soldOut": false
+        },
+        {
+          "id": "grande",
+          "name": "Grande",
+          "serves": "2 litros",
+          "price": 150,
+          "soldOut": false
+        }
+      ]
+    },
+    {
+      "id": "travessa-duo",
+      "name": "Travessa Duo",
+      "description": "Brigadeiro meio amargo, brigadeiro de ninho e pedaços de brownie. Uma dupla irresistível em camadas! 🍫",
+      "image": "/seed/travessa-duo.webp",
+      "soldOut": false,
+      "sizes": [
+        {
+          "id": "pequena",
+          "name": "Pequena",
+          "serves": "1 litro",
+          "price": 80,
+          "soldOut": false
+        },
+        {
+          "id": "grande",
+          "name": "Grande",
+          "serves": "2 litros",
+          "price": 150,
+          "soldOut": false
+        }
+      ]
+    }
+  ]
+}

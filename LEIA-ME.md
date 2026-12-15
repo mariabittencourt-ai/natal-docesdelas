@@ -24,3 +24,9 @@ Comando de start: `node server.js`. Variáveis: `ADMIN_PASSWORD`, `PORT` (autom�
 ## Editar
 - Logo: troque `public/logo.png` (mantenha o fundo creme ou ajuste `--logo-bg` no `style.css`).
 - Textos do FAQ: `public/index.html`.
+
+## Versão gratuita no GitHub Pages (sem painel)
+Cada `git push` na branch `main` publica a pasta `public/` (sem o `/admin`) via `.github/workflows/pages.yml`.
+O cardápio, as datas, os horários e a data limite ficam em `public/menu.json`; as fotos, em `public/seed/`.
+Para atualizar: edite `public/menu.json`, adicione fotos em `public/seed/` e faça commit + push.
+No GitHub: Settings → Pages → Source: **GitHub Actions**. Repositório privado exige plano pago do GitHub; no gratuito o repositório precisa ser público.

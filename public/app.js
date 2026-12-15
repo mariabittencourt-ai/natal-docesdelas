@@ -19,6 +19,7 @@
     return long ? `${wd}., ${dm}` : dm;
   };
   const todayIso = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+  const imgSrc = (p) => esc(String(p.image).replace(/^\//, ''));
   const sizeOk = (z) => !z.soldOut;
   const prodOk = (p) => !p.soldOut && p.sizes.some(sizeOk);
   const find = (pid, sid) => {
@@ -51,7 +52,7 @@
       const from = prices.length ? Math.min(...prices) : null;
       const multi = prices.length > 1 ? 'a partir de ' : '';
       return `<button type="button" class="card prod ${ok ? '' : 'out'}" data-id="${esc(p.id)}" ${ok ? '' : 'disabled'}>
-        <div class="ph">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '🎄'}${ok ? '' : '<span class="tag">Esgotado</span>'}</div>
+        <div class="ph">${p.image ? `<img src="${imgSrc(p)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '🎄'}${ok ? '' : '<span class="tag">Esgotado</span>'}</div>
         <div class="bd"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
         ${ok ? `<div class="from"><span><small>${multi}</small><b>${brl(from)}</b></span><span class="btn small">Escolher</span></div>` : ''}</div></button>`;
     }).join('');
@@ -65,7 +66,7 @@
     sel = { p, sid: (p.sizes.find(sizeOk) || {}).id, qty: 1 };
     $('#pdName').textContent = p.name;
     $('#pdDesc').textContent = p.description;
-    $('#pdImg').innerHTML = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">` : '🎄';
+    $('#pdImg').innerHTML = p.image ? `<img src="${imgSrc(p)}" alt="${esc(p.name)}">` : '🎄';
     $('#pdSizes').innerHTML = p.sizes.map((z) => `<button type="button" class="size" data-sid="${esc(z.id)}" ${sizeOk(z) ? '' : 'disabled'} aria-pressed="false">
       <span><b>${esc(z.name)}</b><small>${z.serves ? 'serve ' + esc(z.serves) : ''}${sizeOk(z) ? '' : ' · Esgotado'}</small></span><b>${brl(z.price)}</b></button>`).join('');
     paintProduct();
@@ -205,7 +206,7 @@
 
   // ---------- início ----------
   renderBar();
-  fetch('/api/menu').then((r) => r.json()).then((m) => {
+  fetch('api/menu').then((r) => (r.ok ? r : fetch('menu.json'))).then((r) => r.json()).then((m) => {
     menu = m; renderMenu(); prune(); renderBar();
   }).catch(() => { $('#grid').innerHTML = '<div class="empty" style="grid-column:1/-1">Não conseguimos carregar o cardápio. Tente de novo em instantes 💛</div>'; });
 })();
