@@ -47,9 +47,10 @@ section{padding:28px 0}
 .sec-title{text-align:center;font-size:1.9rem;margin-bottom:6px}
 .sec-sub{text-align:center;margin-bottom:22px;opacity:.8}
 .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding-bottom:6px}
-.prod{overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;width:100%}
-.prod .ph{aspect-ratio:4/3;background:var(--sage-l);border-bottom:2px solid var(--choc);display:grid;place-items:center;font-size:3rem;position:relative}
-.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod{overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;width:100%;cursor:pointer}
+.prod .ph{position:relative;height:0;padding-top:75%;background:var(--sage-l);border-bottom:2px solid var(--choc);overflow:hidden}
+.prod .ph img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.emo{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:3rem}
 .prod .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .prod h3{font-size:1.3rem}
 .prod p{font-size:.95rem;opacity:.85}
@@ -88,10 +89,14 @@ footer .links{display:flex;flex-direction:column;gap:8px;align-items:center;marg
 
 /* dialogs */
 dialog{border:2px solid var(--choc);border-radius:22px 22px 0 0;background:var(--cream);color:var(--choc);padding:0;width:min(100%,560px);
-  max-height:calc(100% - 16px);margin:auto auto 0;box-shadow:0 -4px 0 var(--choc);overflow:hidden}
+  max-height:calc(100% - 16px);max-height:calc(var(--vh,100dvh) - 16px);margin:auto auto 0;box-shadow:0 -4px 0 var(--choc);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column;animation:up .22s ease-out}
 dialog::backdrop{background:rgba(59,31,26,.55)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(max-width:639px){
+  dialog{position:fixed;top:8px;bottom:auto;left:0;right:0;margin:0 auto;width:calc(100% - 16px);border-radius:22px;box-shadow:var(--sh)}
+  #ct[open]{height:calc(100% - 16px);height:calc(var(--vh,100dvh) - 16px)}
+}
 @media(min-width:640px){dialog{margin:auto;border-radius:22px;box-shadow:var(--sh)}}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:2px solid var(--choc);background:var(--yellow)}
 .dh h2{font-size:1.3rem}
@@ -107,8 +112,8 @@ dialog::backdrop{background:rgba(59,31,26,.55)}
 .qty{display:flex;align-items:center;gap:12px}
 .qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--choc);background:var(--card);font-size:1.3rem;line-height:1}
 .qty span{min-width:28px;text-align:center;font-weight:700;font-size:1.15rem}
-.pd-img{aspect-ratio:16/9;border:2px solid var(--choc);border-radius:14px;overflow:hidden;background:var(--sage-l);margin-bottom:12px;display:grid;place-items:center;font-size:3rem}
-.pd-img img{width:100%;height:100%;object-fit:cover}
+.pd-img{position:relative;height:0;padding-top:56.25%;border:2px solid var(--choc);border-radius:14px;overflow:hidden;background:var(--sage-l);margin-bottom:12px}
+.pd-img img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 
 /* carrinho / formulário */
 .item{padding:12px 0;border-bottom:1px dashed var(--choc)}

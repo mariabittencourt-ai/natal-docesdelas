@@ -51,10 +51,10 @@
       const prices = p.sizes.filter(sizeOk).map((z) => z.price);
       const from = prices.length ? Math.min(...prices) : null;
       const multi = prices.length > 1 ? 'a partir de ' : '';
-      return `<button type="button" class="card prod ${ok ? '' : 'out'}" data-id="${esc(p.id)}" ${ok ? '' : 'disabled'}>
-        <div class="ph">${p.image ? `<img src="${imgSrc(p)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '🎄'}${ok ? '' : '<span class="tag">Esgotado</span>'}</div>
+      return `<div role="button" tabindex="${ok ? 0 : -1}" class="card prod ${ok ? '' : 'out'}" data-id="${esc(p.id)}" ${ok ? '' : 'aria-disabled="true"'}>
+        <div class="ph">${p.image ? `<img src="${imgSrc(p)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '<span class="emo">🎄</span>'}${ok ? '' : '<span class="tag">Esgotado</span>'}</div>
         <div class="bd"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
-        ${ok ? `<div class="from"><span><small>${multi}</small><b>${brl(from)}</b></span><span class="btn small">Escolher</span></div>` : ''}</div></button>`;
+        ${ok ? `<div class="from"><span><small>${multi}</small><b>${brl(from)}</b></span><span class="btn small">Escolher</span></div>` : ''}</div></div>`;
     }).join('');
   }
 
@@ -66,11 +66,11 @@
     sel = { p, sid: (p.sizes.find(sizeOk) || {}).id, qty: 1 };
     $('#pdName').textContent = p.name;
     $('#pdDesc').textContent = p.description;
-    $('#pdImg').innerHTML = p.image ? `<img src="${imgSrc(p)}" alt="${esc(p.name)}">` : '🎄';
+    $('#pdImg').innerHTML = p.image ? `<img src="${imgSrc(p)}" alt="${esc(p.name)}">` : '<span class="emo">🎄</span>';
     $('#pdSizes').innerHTML = p.sizes.map((z) => `<button type="button" class="size" data-sid="${esc(z.id)}" ${sizeOk(z) ? '' : 'disabled'} aria-pressed="false">
       <span><b>${esc(z.name)}</b><small>${z.serves ? 'serve ' + esc(z.serves) : ''}${sizeOk(z) ? '' : ' · Esgotado'}</small></span><b>${brl(z.price)}</b></button>`).join('');
     paintProduct();
-    pd.showModal();
+    setVH(); pd.showModal();
   }
   function paintProduct() {
     pd.querySelectorAll('.size').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sid === sel.sid));
@@ -122,7 +122,7 @@
     ['name', 'phone', 'card', 'obs'].forEach((k) => { $('#' + k).value = form[k] || ''; });
   }
   const ct = $('#ct');
-  function openCart() { prune(); renderOptions(); fillForm(); renderCart(); clearErrors(); ct.showModal(); }
+  function openCart() { setVH(); prune(); renderOptions(); fillForm(); renderCart(); clearErrors(); ct.showModal(); }
 
   // ---------- validação / envio ----------
   const phoneDigits = (v) => String(v || '').replace(/\D/g, '');
@@ -172,7 +172,7 @@
   document.addEventListener('click', (e) => {
     const t = e.target;
     if (t.closest('[data-close]')) return t.closest('dialog').close();
-    const pr = t.closest('.prod'); if (pr && !pr.disabled) return openProduct(pr.dataset.id);
+    const pr = t.closest('.prod'); if (pr && !pr.classList.contains('out')) return openProduct(pr.dataset.id);
     const sz = t.closest('.size'); if (sz && !sz.disabled) { sel.sid = sz.dataset.sid; return paintProduct(); }
     const q = t.closest('[data-q]');
     if (q) { const c = cart[+q.dataset.i]; c.qty = Math.max(1, Math.min(50, c.qty + +q.dataset.q)); persist(); return renderCart(); }
@@ -180,6 +180,11 @@
     const d = t.closest('[data-date]'); if (d) { form.date = d.dataset.date; save('dd_form', form); return renderOptions(); }
     const sl = t.closest('[data-slot]'); if (sl) { form.slot = sl.dataset.slot; save('dd_form', form); return renderOptions(); }
   });
+  document.addEventListener('keydown', (e) => { const pr = e.target.closest && e.target.closest('.prod'); if (pr && (e.key === 'Enter' || e.key === ' ') && !pr.classList.contains('out')) { e.preventDefault(); openProduct(pr.dataset.id); } });
+  // altura real da área visível (iPhone: barras do Safari / teclado)
+  const setVH = () => document.documentElement.style.setProperty('--vh', ((window.visualViewport && window.visualViewport.height) || window.innerHeight) + 'px');
+  setVH(); window.addEventListener('resize', setVH); window.addEventListener('orientationchange', setVH);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', setVH); }
   $('#pdMinus').onclick = () => { sel.qty = Math.max(1, sel.qty - 1); paintProduct(); };
   $('#pdPlus').onclick = () => { sel.qty = Math.min(50, sel.qty + 1); paintProduct(); };
   $('#pdAdd').onclick = () => {
