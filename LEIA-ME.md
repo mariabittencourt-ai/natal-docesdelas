@@ -30,3 +30,6 @@ Cada `git push` na branch `main` publica a pasta `public/` (sem o `/admin`) via 
 O cardápio, as datas, os horários e a data limite ficam em `public/menu.json`; as fotos, em `public/seed/`.
 Para atualizar: edite `public/menu.json`, adicione fotos em `public/seed/` e faça commit + push.
 No GitHub: Settings → Pages → Source: **GitHub Actions**. Repositório privado exige plano pago do GitHub; no gratuito o repositório precisa ser público.
+
+## Vercel (versão estática)
+`vercel.json` publica a pasta `public/` sem build (sem o painel `/admin`). Importe o repositório na Vercel e clique em Deploy, sem mudar nada. Se o projeto já existir com configurações antigas, em Settings → Build and Deployment deixe Framework Preset = Other e Output Directory = public.
