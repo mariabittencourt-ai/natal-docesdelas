@@ -99,10 +99,10 @@
   function renderCart() {
     $('#items').innerHTML = cart.length ? cart.map((c, i) => {
       const { p, z } = find(c.pid, c.sid);
-      return `<div class="item"><div><b>${esc(p.name)}</b></div><b>${brl(z.price * c.qty)}</b>
+      return `<div class="item"><div class="it-top"><b>${esc(p.name)}</b><b>${brl(z.price * c.qty)}</b></div>
         <small>${esc(z.name)}${z.serves ? ' · serve ' + esc(z.serves) : ''}</small>
-        <div class="qty" style="grid-column:2;grid-row:2"><button type="button" data-q="-1" data-i="${i}" aria-label="Diminuir">−</button><span>${c.qty}</span><button type="button" data-q="1" data-i="${i}" aria-label="Aumentar">+</button></div>
-        <button type="button" class="rm" data-rm="${i}">remover</button></div>`;
+        <div class="it-bot"><div class="qty"><button type="button" data-q="-1" data-i="${i}" aria-label="Diminuir">−</button><span>${c.qty}</span><button type="button" data-q="1" data-i="${i}" aria-label="Aumentar">+</button></div>
+        <button type="button" class="rm" data-rm="${i}">remover</button></div></div>`;
     }).join('') : '<p style="padding:20px 0;text-align:center">Seu pedido está vazio. Escolha uma sobremesa! 🍰</p>';
     $('#ctTotal').textContent = brl(total());
     $('#send').disabled = !cart.length;
