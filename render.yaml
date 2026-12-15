@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: doces-delas-natal
+    runtime: node
+    plan: starter          # disco persistente exige plano pago
+    buildCommand: echo "sem build"
+    startCommand: node server.js
+    healthCheckPath: /api/menu
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false        # você digita a senha no painel do Render
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: dados
+      mountPath: /var/data
+      sizeGB: 1

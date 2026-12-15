@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natal Doces Delas 🎄 | Encomendas</title>
+<meta name="description" content="Sobremesas de Natal da Doces Delas Doceria. Escolha, envie pelo WhatsApp e receba em Teresina-PI.">
+<meta name="theme-color" content="#FFFBF6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%236B3E2E%27/%3E%3Cpath d=%27M32 10c2 14 6 18 22 22-16 4-20 8-22 22-2-14-6-18-22-22 16-4 20-8 22-22z%27 fill=%27%23C6A465%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="/logo.png" alt="Doces Delas Doceria" width="102" height="54">
+    <a class="ig" href="https://instagram.com/ddelas.the" target="_blank" rel="noopener">@ddelas.the</a>
+  </div>
+</header>
+<div class="garland" aria-hidden="true"></div>
+
+<main>
+  <div class="hero wrap">
+    <div class="stars" aria-hidden="true">✦ ✧ ✦</div>
+    <h1>Natal <span>Doces Delas</span> 🎄</h1>
+    <p>Sobremesas feitas com carinho para deixar a sua ceia ainda mais gostosa. Escolha, envie e a gente cuida do resto! 💛</p>
+    <div id="seal" class="seal" hidden></div><br>
+    <a class="btn rasp" href="#cardapio">Ver sobremesas</a>
+  </div>
+
+  <section id="cardapio" class="wrap">
+    <h2 class="sec-title">Nossas sobremesas</h2>
+    <p class="sec-sub">Toque na sobremesa para escolher o tamanho.</p>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </section>
+
+  <section class="wrap" id="como">
+    <h2 class="sec-title">Como funciona</h2>
+    <p class="sec-sub">Simples, rápido e sem complicação.</p>
+    <div class="steps">
+      <div class="card step"><div class="n">1</div><h3>Escolha</h3><p>Escolha a sobremesa e o tamanho.</p></div>
+      <div class="card step"><div class="n">2</div><h3>Envie</h3><p>Envie o pedido pelo WhatsApp, já escrito pra você.</p></div>
+      <div class="card step"><div class="n">3</div><h3>Pague 50%</h3><p>Pague 50% e pronto, encomenda reservada! 🎁</p></div>
+    </div>
+  </section>
+
+  <section class="wrap faq" id="faq">
+    <h2 class="sec-title">Perguntas frequentes</h2>
+    <p class="sec-sub">&nbsp;</p>
+    <details class="card"><summary>Até quando posso encomendar?</summary><p id="faq-prazo">Aceitamos encomendas até a data indicada no topo da página. Depois disso, as vagas encerram.</p></details>
+    <details class="card"><summary>Como garanto a minha encomenda?</summary><p>Depois de finalizar o pedido no site, é necessário <b>enviá-lo pelo WhatsApp</b>. Em seguida, envie o <b>pagamento de 50% do valor</b> do pedido: é ele que reserva a sua encomenda. Com o sinal pago, o pedido é reservado e preparado com todo carinho. 💛</p></details>
+    <details class="card"><summary>Vocês entregam? Posso retirar no dia 24?</summary><p>Não fazemos entregas: todas as encomendas são para retirada, das 14h às 22h, inclusive no dia 24. Você escolhe a data e o horário na hora do pedido, e o endereço de retirada é enviado pelo WhatsApp.</p></details>
+    <details class="card"><summary>Qual a validade das sobremesas?</summary><p>São feitas fresquinhas para a sua data. Recomendamos consumir em até 3 dias após a entrega.</p></details>
+    <details class="card"><summary>Como conservar?</summary><p>Mantenha sempre na geladeira e retire uns 15 minutos antes de servir. Assim fica no ponto perfeito. 😋</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="stars" aria-hidden="true">✦ ✧ ✦</div>
+    <h2 class="fred">Doces Delas Doceria</h2>
+    <p>Teresina-PI 💛 · Retiradas das 14h às 22h</p>
+    <div class="links">
+      <a href="https://instagram.com/ddelas.the" target="_blank" rel="noopener">Instagram @ddelas.the</a>
+      <a href="https://instadelivery.com.br/docesdelasthe" target="_blank" rel="noopener">Cardápio do dia a dia: instadelivery.com.br/docesdelasthe</a>
+    </div>
+    <a id="waFooter" class="btn wa" href="https://wa.me/5586988143564" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><button id="barBtn" type="button"><span id="barQty"></span><span>Ver pedido · <b id="barTotal"></b></span></button></div>
+
+<!-- escolha do produto -->
+<dialog id="pd" aria-labelledby="pdName">
+  <div class="dh"><h2 id="pdName"></h2><button class="x" type="button" data-close aria-label="Fechar">✕</button></div>
+  <div class="db">
+    <div class="pd-img" id="pdImg"></div>
+    <p id="pdDesc"></p>
+    <h3 class="h3" style="margin-top:14px">Escolha o tamanho</h3>
+    <div class="sizes" id="pdSizes"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 class="fred" style="font-size:1.05rem">Quantidade</h3>
+      <div class="qty"><button type="button" id="pdMinus" aria-label="Diminuir">−</button><span id="pdQty">1</span><button type="button" id="pdPlus" aria-label="Aumentar">+</button></div>
+    </div>
+  </div>
+  <div class="df"><button class="btn rasp" id="pdAdd" type="button" style="width:100%"></button></div>
+</dialog>
+
+<!-- carrinho + finalização -->
+<dialog id="ct" aria-labelledby="ctTitle">
+  <div class="dh"><h2 id="ctTitle">Seu pedido 🎄</h2><button class="x" type="button" data-close aria-label="Fechar">✕</button></div>
+  <form class="db" id="form" novalidate>
+    <div id="items"></div>
+    <div class="total"><span>Total dos produtos</span><b id="ctTotal"></b></div>
+
+    <h3 class="h3">Seus dados</h3>
+    <div class="f" data-f="name"><label for="name">Seu nome</label><input id="name" autocomplete="name" placeholder="Como podemos te chamar?"><span class="err">Informe seu nome.</span></div>
+    <div class="f" data-f="phone"><label for="phone">Seu WhatsApp</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(86) 99999-9999"><span class="err">Informe um WhatsApp com DDD.</span></div>
+
+    <h3 class="h3">Retirada 🏠</h3>
+    <p class="note" style="margin-bottom:10px">Não fazemos entregas: a retirada é na doceria, das 14h às 22h. O endereço é enviado pelo WhatsApp.</p>
+    <div class="f" data-f="date"><label>Data da retirada</label><div class="chips" id="dateChips"></div><span class="err">Escolha uma data.</span></div>
+    <div class="f" data-f="slot"><label>Horário de retirada</label><div class="chips" id="slotChips"></div><span class="err">Escolha um horário.</span></div>
+
+    <h3 class="h3">Capricho extra 💌</h3>
+    <div class="f"><label for="card">Mensagem para o cartão de presente (opcional)</label><textarea id="card" maxlength="300" placeholder="Escreva aqui o recadinho"></textarea></div>
+    <div class="f"><label for="obs">Observações (opcional)</label><textarea id="obs" maxlength="300"></textarea></div>
+  </form>
+  <div class="df">
+    <p class="note" id="formErr" style="color:var(--err);font-weight:700;margin-bottom:6px" hidden></p>
+    <button class="btn wa" id="send" type="button" style="width:100%">Enviar pedido pelo WhatsApp</button>
+  </div>
+</dialog>
+
+<div class="done" id="done" role="alertdialog" aria-labelledby="doneT">
+  <div class="card">
+    <div class="stars">✦ ✧ ✦</div>
+    <h2 id="doneT">Pedido enviado! 🎉</h2>
+    <p>Finalize o pagamento pelo WhatsApp para confirmar sua encomenda 💛</p>
+    <a class="btn wa" id="reopen" href="#" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+    <button class="btn ghost" id="doneClose" type="button">Voltar ao cardápio</button>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

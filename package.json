@@ -1,0 +1,8 @@
+{
+  "name": "doces-delas-natal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Encomendas de Natal da Doces Delas Doceria",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

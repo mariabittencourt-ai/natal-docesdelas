@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel | Doces Delas</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+ .a-top{background:var(--logo-bg);color:var(--choc);border-bottom:2px solid var(--choc);padding:10px 0;position:sticky;top:0;z-index:10}
+ .a-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+ .a-top img{height:46px;width:auto}
+ .panel{padding:16px;margin-bottom:18px}
+ .panel h2{font-size:1.3rem;margin-bottom:10px}
+ .row{display:grid;gap:10px;grid-template-columns:1fr}
+ @media(min-width:560px){.row.c2{grid-template-columns:1fr 1fr}.row.size{grid-template-columns:1.2fr 1.2fr .8fr auto}}
+ .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ .pill{display:inline-flex;gap:6px;align-items:center;background:var(--sage-l);border:2px solid var(--choc);border-radius:999px;padding:4px 6px 4px 12px;font-weight:700;font-size:.9rem;margin:0 6px 6px 0}
+ .pill button{border:0;background:none;font-size:1rem}
+ .p-head{display:flex;gap:12px;align-items:center}
+ .p-head .th{width:64px;height:64px;border:2px solid var(--choc);border-radius:12px;overflow:hidden;background:var(--sage-l);display:grid;place-items:center;flex:none}
+ .p-head .th img{width:100%;height:100%;object-fit:cover}
+ .p-head .tt{flex:1;min-width:0}
+ .p-head .tt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .p-body{margin-top:14px;border-top:2px dashed var(--choc);padding-top:14px}
+ .szrow{border:2px solid var(--choc);border-radius:14px;padding:10px;margin-bottom:10px;background:#fff}
+ .chk{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem}
+ .chk input{width:20px;height:20px;accent-color:var(--rasp)}
+ .savebar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--choc);z-index:15}
+ .savebar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}
+ #login{max-width:380px;margin:70px auto;padding:24px}
+ .danger{background:#fff;color:var(--err)}
+</style>
+</head>
+<body>
+<div id="login" class="card" hidden>
+  <h1 class="fred" style="font-size:1.7rem;margin-bottom:6px">Painel Doces Delas 🎄</h1>
+  <p class="note" style="margin-bottom:14px">Digite a senha para continuar.</p>
+  <form id="lf"><div class="f"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required></div>
+  <p id="le" class="note" style="color:var(--err);font-weight:700;margin-bottom:8px" hidden></p>
+  <button class="btn rasp" style="width:100%">Entrar</button></form>
+</div>
+
+<div id="app" hidden>
+  <header class="a-top"><div class="wrap"><img src="/logo.png" alt="Doces Delas"><span class="tools"><a class="btn small ghost" href="/" target="_blank">Ver site</a><button class="btn small ghost" id="out" type="button">Sair</button></span></div></header>
+  <main class="wrap" style="padding:18px 0 110px" id="main"></main>
+  <div class="savebar"><div class="wrap"><span id="st" class="note">Tudo salvo ✓</span><button class="btn rasp" id="save" type="button">Salvar alterações</button></div></div>
+</div>
+<script src="/admin.js"></script>
+</body>
+</html>
