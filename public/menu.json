@@ -1,9 +1,8 @@
 {
   "settings": {
-    "deadline": "2026-12-20",
+    "deadline": "2026-12-23",
     "whatsapp": "5586988143564",
     "dates": [
-      "2026-12-22",
       "2026-12-23",
       "2026-12-24"
     ],
@@ -18,7 +17,7 @@
     {
       "id": "ferrero-rocher",
       "name": "Travessa Ferrero Rocher",
-      "description": "Creme de chocolate com avelã, castanhas crocantes e Ferrero Rocher por cima. Dá vontade de comer com colher! 🍫",
+      "description": "Uma combinação irresistível de brigadeiro meio amargo, Nutella, amendoim e pedaços de brownie, finalizada com bombons Ferrero Rocher para deixar essa sobremesa ainda mais especial.",
       "image": "/seed/ferrero-rocher.webp",
       "soldOut": false,
       "sizes": [
